@@ -78,7 +78,7 @@ impl InspectorView {
                 inspector_item(ui, "Curve Type", |ui| {
                     dropdown_button(
                         ui,
-                        ui.id().with("curve_type"),
+                        ui.scope_id().with("curve_type"),
                         curve_type_to_string(&keyframe.curve),
                         |ui| {
                             for curve_type in CurveType::all() {

@@ -9,23 +9,23 @@ inherits = "release"
 debug = true
 
 [dependencies]
-dirs = "6.0.0"
-eframe = "0.36.1"
-egui_extras = { version = "0.36.1", features = ["all_loaders", "syntect"] }
+dirs = "7.0.0"
+eframe = "0.38.0"
+egui_extras = { version = "0.38.0", features = ["all_loaders", "syntect"] }
 hound = "3.5.1"
 kasl = { version = "0.2.41", features = ["cranelift"] }
-midir = "0.11.0"
-rfd = "0.17.2"
-ringbuf = "0.5.1"
-serde_json = "1.0.151"
+midir = "0.11.2"
+rfd = "0.18.0"
+ringbuf = "0.6.0"
+serde_json = "1.0.157"
 cpal = "0.18.2"
 syntect = "5.3.0"
-uuid = { version = "1.25.0", features = ["v4"] }
+uuid = { version = "1.29.3", features = ["v4"] }
 sode = "0.1.4"
 rayon = "1.12.0"
-rand = "0.10.2"
-trash = "5.2.6"
-serde = "1.0.229"
+rand = "0.10.5"
+trash = "5.4.0"
+serde = "1.0.230"
 bytemuck = "1.25.2"
 
 [build-dependencies]

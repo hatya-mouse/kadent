@@ -60,7 +60,7 @@ impl SplashUi {
 
                     let response = ui.interact(
                         frame_response.rect,
-                        ui.id().with(&project.path_str),
+                        ui.scope_id().with(&project.path_str),
                         egui::Sense::click(),
                     );
 

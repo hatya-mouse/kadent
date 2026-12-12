@@ -141,7 +141,11 @@ impl AutomationState {
             MIN_AUTOMATION_SCALE,
             MAX_AUTOMATION_SCALE,
         );
-        timeline_coord.apply_scroll(bar_scroll_x, zoom_gesture_res, scroll_res.state.offset);
+        timeline_coord.apply_scroll(
+            bar_scroll_x,
+            zoom_gesture_res,
+            scroll_res.state.clamped_offset(),
+        );
 
         state.apply_ruler_res(&ruler_res);
 

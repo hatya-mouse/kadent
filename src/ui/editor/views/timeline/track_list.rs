@@ -70,7 +70,7 @@ impl TimelineState {
                     // Show the background color when hovered
                     let resp = ui.interact(
                         ui.max_rect(),
-                        ui.id().with("add_track_button"),
+                        ui.scope_id().with("add_track_button"),
                         egui::Sense::click(),
                     );
                     if resp.hovered() {

@@ -68,7 +68,7 @@ fn inspector_section(
     ui.add_space(8.0);
 
     // Manage content collapsing state
-    let id = ui.id().with(unique_id);
+    let id = ui.scope_id().with(unique_id);
     let mut state =
         egui::collapsing_header::CollapsingState::load_with_default_open(ui.ctx(), id, true);
 

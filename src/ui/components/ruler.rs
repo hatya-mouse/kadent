@@ -148,7 +148,7 @@ fn beat_ruler(
             )
         });
 
-    let seek_key = ui.id().with("ruler_seeking");
+    let seek_key = ui.scope_id().with("ruler_seeking");
     let seeking: bool = ui.data(|data| data.get_temp(seek_key).unwrap_or(false));
 
     if primary_pressed

@@ -9,7 +9,7 @@ pub(crate) fn dialog<R>(
     margin: impl Into<egui::Margin>,
     content: impl FnOnce(&mut egui::Ui) -> R,
 ) -> ModalResponse<R> {
-    egui::Modal::new(ui.id().with("dialog"))
+    egui::Modal::new(ui.scope_id().with("dialog"))
         .frame(
             egui::Frame::popup(ui.style())
                 .shadow(egui::Shadow::NONE)

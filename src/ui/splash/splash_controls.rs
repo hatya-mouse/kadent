@@ -44,7 +44,7 @@ impl SplashUi {
 
             // --- NEW PROJECT BUTTON ---
             let new_project_res =
-                card_button(ui, ui.id().with("new-project"), Some(button_size), |ui| {
+                card_button(ui, ui.scope_id().with("new-project"), Some(button_size), |ui| {
                     ui.vertical_centered(|ui| {
                         ui.label(
                             egui::RichText::new("New Project")
@@ -64,7 +64,7 @@ impl SplashUi {
 
             // --- OPEN PROJECT BUTTON ---
             let open_project_res =
-                card_button(ui, ui.id().with("open-project"), Some(button_size), |ui| {
+                card_button(ui, ui.scope_id().with("open-project"), Some(button_size), |ui| {
                     ui.vertical_centered(|ui| {
                         ui.label(
                             egui::RichText::new("Open Project")
@@ -103,7 +103,7 @@ impl SplashUi {
                 !is_installed,
                 false,
                 ui,
-                ui.id().with("install-kasl-std"),
+                ui.scope_id().with("install-kasl-std"),
                 Some(button_size),
                 |ui| {
                     ui.vertical_centered(|ui| {

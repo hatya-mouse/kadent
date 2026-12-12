@@ -94,7 +94,7 @@ impl CodeEditorView {
                     },
                 )
             });
-        code_buffer.scroll_offset = scroll_response.state.offset;
+        code_buffer.scroll_offset = scroll_response.state.clamped_offset();
 
         // Check if the buffer has been modified
         let output = scroll_response.inner.inner;

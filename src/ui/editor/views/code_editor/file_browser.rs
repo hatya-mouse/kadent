@@ -195,7 +195,7 @@ fn dir_expand_button(
     };
 
     // Manage expand state using persistent ID based on the node's path
-    let id = ui.id().with(ctx.panel_id).with(&node.path).with(indent);
+    let id = ui.scope_id().with(ctx.panel_id).with(&node.path).with(indent);
     let mut state =
         egui::collapsing_header::CollapsingState::load_with_default_open(ui.ctx(), id, false);
 

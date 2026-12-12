@@ -103,7 +103,7 @@ impl EditorUi {
 
             dropdown_button(
                 ui,
-                ui.id().with("panel_selection_dropdown"),
+                ui.scope_id().with("panel_selection_dropdown"),
                 selected_variant.to_string(),
                 |ui| {
                     PanelVariant::all().iter().for_each(|enum_view| {
@@ -141,7 +141,7 @@ fn check_edge_drag(ui: &mut egui::Ui, rect: Rect) -> Option<SplitAction> {
 
 fn check_single_edge(ui: &mut egui::Ui, rect: Rect, edge: Edge) -> Option<SplitAction> {
     let strip = edge_strip(rect, edge);
-    let id = ui.id().with("panel_edge").with(edge);
+    let id = ui.scope_id().with("panel_edge").with(edge);
 
     let resp = ui.interact(strip, id, egui::Sense::drag());
 
@@ -149,7 +149,7 @@ fn check_single_edge(ui: &mut egui::Ui, rect: Rect, edge: Edge) -> Option<SplitA
         ui.ctx().set_cursor_icon(edge_cursor(edge));
     }
 
-    let accum_key = ui.id().with("accum");
+    let accum_key = ui.scope_id().with("accum");
     let prev: f32 = ui.data(|d| d.get_temp(accum_key).unwrap_or(0.0));
 
     if resp.dragged() {

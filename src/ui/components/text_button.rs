@@ -10,9 +10,14 @@ pub(crate) fn text_button_enabled(
     id: impl AsIdSalt,
     text: impl Into<egui::WidgetText>,
 ) -> egui::Response {
-    card_button_enabled(enabled, highlighted, ui, ui.id().with(id), None, |ui| {
-        ui.add(egui::Label::new(text))
-    })
+    card_button_enabled(
+        enabled,
+        highlighted,
+        ui,
+        ui.scope_id().with(id),
+        None,
+        |ui| ui.add(egui::Label::new(text)),
+    )
 }
 
 pub(crate) fn text_button(
@@ -20,7 +25,7 @@ pub(crate) fn text_button(
     id: impl AsIdSalt,
     text: impl Into<egui::WidgetText>,
 ) -> egui::Response {
-    card_button(ui, ui.id().with(id), None, |ui| {
+    card_button(ui, ui.scope_id().with(id), None, |ui| {
         ui.add(egui::Label::new(text))
     })
 }
@@ -30,7 +35,7 @@ pub(crate) fn text_button_highlighted(
     id: impl AsIdSalt,
     text: impl Into<egui::WidgetText>,
 ) -> egui::Response {
-    card_button_highlighted(ui, ui.id().with(id), None, |ui| {
+    card_button_highlighted(ui, ui.scope_id().with(id), None, |ui| {
         ui.add(egui::Label::new(text))
     })
 }

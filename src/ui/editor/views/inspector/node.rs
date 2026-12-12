@@ -94,7 +94,7 @@ impl InspectorView {
             inspector_item(ui, "Track Type", |ui| {
                 dropdown_button(
                     ui,
-                    ui.id().with("track_type"),
+                    ui.scope_id().with("track_type"),
                     track_type_to_string(&current_track_type),
                     |ui| {
                         for track_type in AutomationTrackType::all() {

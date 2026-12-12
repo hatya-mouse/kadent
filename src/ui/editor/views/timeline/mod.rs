@@ -122,7 +122,7 @@ impl TimelineState {
                             panel_state.timeline_coord.apply_scroll(
                                 bar_scroll_x,
                                 zoom_gesture_res,
-                                scroll_res.state.offset,
+                                scroll_res.state.clamped_offset(),
                             );
                         });
                     });

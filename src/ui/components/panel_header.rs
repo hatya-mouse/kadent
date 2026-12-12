@@ -6,7 +6,7 @@ pub(crate) fn panel_header<R>(
     inner_margin: egui::Margin,
     add_contents: impl FnOnce(&mut egui::Ui) -> R,
 ) -> egui::InnerResponse<R> {
-    let response = egui::Panel::top(ui.id().with("header"))
+    let response = egui::Panel::top(ui.scope_id().with("header"))
         .frame(
             egui::Frame::new()
                 .fill(theme::tertiary_bg(ui.visuals().dark_mode))

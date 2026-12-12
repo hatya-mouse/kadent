@@ -9,7 +9,7 @@ pub(crate) fn dropdown_button<R>(
     selected_text: impl Into<String>,
     content: impl FnOnce(&mut egui::Ui) -> R,
 ) -> Option<egui::InnerResponse<R>> {
-    let response = card_button(ui, ui.id().with(id), None, |ui| {
+    let response = card_button(ui, ui.scope_id().with(id), None, |ui| {
         ui.add(egui::Label::new(
             egui::RichText::new(selected_text).strong(),
         ));

@@ -180,7 +180,11 @@ impl PianoRollState {
             MIN_NOTE_HEIGHT,
             MAX_NOTE_HEIGHT,
         );
-        timeline_coord.apply_scroll(bar_scroll_x, zoom_gesture_res, scroll_res.state.offset);
+        timeline_coord.apply_scroll(
+            bar_scroll_x,
+            zoom_gesture_res,
+            scroll_res.state.clamped_offset(),
+        );
 
         // Clamp the scroll by zero and the end of the content so that it never exceeds the content
         // especially when zooming out

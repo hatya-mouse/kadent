@@ -158,7 +158,7 @@ impl EditorUi {
         self.update_preview_notes();
         self.state.handle_keyboard(ui);
 
-        egui::Panel::top(ui.id().with("toolbar"))
+        egui::Panel::top(ui.scope_id().with("toolbar"))
             .frame(
                 egui::Frame::new()
                     .fill(theme::tertiary_bg(ui.visuals().dark_mode))
@@ -170,7 +170,7 @@ impl EditorUi {
             });
 
         // The status bar should display the modification state from the last frame
-        egui::Panel::bottom(ui.id().with("status_bar"))
+        egui::Panel::bottom(ui.scope_id().with("status_bar"))
             .frame(
                 egui::Frame::new()
                     .fill(theme::tertiary_bg(ui.visuals().dark_mode))

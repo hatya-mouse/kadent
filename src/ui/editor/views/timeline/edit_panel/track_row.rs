@@ -118,7 +118,7 @@ impl TimelineState {
             // While being dragged, draw the region on the foreground layer so it appears above other regions
             let region_painter = if is_dragged {
                 ui.ctx()
-                    .layer_painter(egui::LayerId::new(egui::Order::Foreground, ui.id()))
+                    .layer_painter(egui::LayerId::new(egui::Order::Foreground, ui.scope_id()))
                     .with_clip_rect(dragged_region_rect)
             } else {
                 ui.painter()
